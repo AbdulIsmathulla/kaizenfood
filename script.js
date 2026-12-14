@@ -423,6 +423,18 @@ document.addEventListener("DOMContentLoaded", () => {
             card.style.display = (card.dataset.size === type) ? "block" : "none";
         });
 
+        // Small view: hide every section (heading + cards) that has no
+        // data-size="small" items. Regular view: show everything again.
+        document.querySelectorAll(".menu-grid").forEach(grid => {
+            const hasSmall = grid.querySelector('.menu-card[data-size="small"]');
+            const hide = (type === "small" && !hasSmall);
+            grid.style.display = hide ? "none" : "";
+            const head = grid.previousElementSibling;
+            if (head && head.querySelector(".section-title, .chip")) {
+                head.style.display = hide ? "none" : "";
+            }
+        });
+
         buttons.forEach(btn => btn.classList.remove("active"));
         const activeBtn = document.querySelector(`[data-filter="${type}"]`);
         if (activeBtn) activeBtn.classList.add("active");

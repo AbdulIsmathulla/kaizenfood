@@ -2292,3 +2292,100 @@ body {
         height: 220px;
     }
 }
+
+
+/* =============================================================
+   LANGUAGE SWITCH + ARABIC / RTL SUPPORT  (added – nothing above was changed)
+   Everything under html[dir="rtl"] only applies when Arabic is on.
+============================================================= */
+html.i18n-pending body { visibility: hidden; }
+
+.lang-switch-item { display: flex; align-items: center; margin-inline-start: 10px; }
+.lang-switch {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 99px;
+  padding: 5px 16px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.lang-switch:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.lang-switch[lang="ar"] { font-family: 'Cairo', sans-serif; }
+
+/* Arabic typography: joined letters must never be spaced / uppercased */
+html[dir="rtl"] body,
+html[dir="rtl"] body *:not(.wave-text):not(.wave-text span):not(.loader-text):not(.loader-text span) {
+  font-family: 'Cairo', 'Inter', sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html[dir="rtl"] .wave-text,
+html[dir="rtl"] .wave-text span,
+html[dir="rtl"] .loader-text,
+html[dir="rtl"] .loader-text span { direction: ltr; }
+html[dir="rtl"] .section-heading { line-height: 1.35; }
+
+/* Mirror left/right positioned pieces */
+html[dir="rtl"] .about-badge { right: auto; left: -10px; }
+html[dir="rtl"] .stat-item:not(:last-child)::after { right: auto; left: 0; }
+html[dir="rtl"] .menu-tag { left: auto; right: 14px; }
+html[dir="rtl"] .colorful-menu .menu-info { text-align: right; }
+
+/* Moving tracks / 3D gallery are driven by JS in LTR – keep them LTR */
+html[dir="rtl"] .gallery-wrapper,
+html[dir="rtl"] .gallery,
+html[dir="rtl"] .delivery-track-wrap,
+html[dir="rtl"] .delivery-track { direction: ltr; }
+
+@media (max-width: 991px) {
+  .lang-switch-item { margin: 10px 0; justify-content: center; }
+}
+
+/* Arabic size tuning (Cairo vs. the original Latin fonts) */
+html[dir="rtl"] .navbar-nav .nav-link.ff-taweel { font-size: 15px !important; white-space: nowrap; font-weight: 600; }
+html[dir="rtl"] #navbarNav .navbar-nav { gap: 22px; }
+html[dir="rtl"] .navbar-brand.kaizen-font { font-size: 28px !important; }
+html[dir="rtl"] .chip,
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .hero-eyebrow,
+html[dir="rtl"] .menu-tag,
+html[dir="rtl"] .about-badge .sm { font-size: 1rem !important; font-weight: 700; }
+html[dir="rtl"] .menu-calorie,
+html[dir="rtl"] .allergens,
+html[dir="rtl"] .hero-scroll,
+html[dir="rtl"] .footer-bottom { font-size: 0.95rem !important; }
+html[dir="rtl"] .section-heading { font-size: 44px; }
+html[dir="rtl"] .hero-sub { font-size: 26px; }
+html[dir="rtl"] .stat-label { font-size: 24px; }
+html[dir="rtl"] .stat-num { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+html[dir="rtl"] .about-badge .big { font-size: 1.6rem; }
+html[dir="rtl"] .split-content h3,
+html[dir="rtl"] .card__side--front h3,
+html[dir="rtl"] .service-card h3 { font-size: 1.6rem; }
+html[dir="rtl"] .colorful-menu .menu-info h3 { font-size: 1.25rem; line-height: 1.4; }
+html[dir="rtl"] .menu-title { font-size: 1.4rem; line-height: 1.4; }
+html[dir="rtl"] .menu-price { font-size: 1.25rem; }
+html[dir="rtl"] .menu-calorie { font-size: 0.9rem !important; }
+html[dir="rtl"] .catering-heading h2 { font-size: 38px; }
+html[dir="rtl"] .catering-content h3 { font-size: 32px; }
+html[dir="rtl"] .service-number { font-size: 56px; }
+html[dir="rtl"] .footer-brand-name { font-size: 2.2rem; }
+html[dir="rtl"] .brand-title,
+html[dir="rtl"] .section-title { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+@media (max-width: 991px) {
+  html[dir="rtl"] .navbar-nav .nav-link.ff-taweel { font-size: 20px !important; }
+  html[dir="rtl"] .section-heading { font-size: 34px; }
+  html[dir="rtl"] .hero-sub { font-size: 20px; }
+  html[dir="rtl"] .stat-label { font-size: 20px; }
+  html[dir="rtl"] .catering-heading h2 { font-size: 28px; }
+  html[dir="rtl"] .catering-content h3 { font-size: 24px; }
+  html[dir="rtl"] .service-number { font-size: 44px; }
+}
+
+
+/* Arabic: check-mark circles on the right side of the list text */
+html[dir="rtl"] .catering-list li { padding: 13px 34px 13px 0; }
+html[dir="rtl"] .catering-list li::before { left: auto; right: 0; }
